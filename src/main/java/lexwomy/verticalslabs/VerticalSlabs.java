@@ -1,23 +1,14 @@
 package lexwomy.verticalslabs;
 
-import static net.minecraft.data.advancements.packs.VanillaHusbandryAdvancements.WAX_SCRAPING_TOOLS;
 
-import com.google.common.collect.BiMap;
 import lexwomy.verticalslabs.block.VerticalSlab;
 import lexwomy.verticalslabs.references.VerticalSlabBlockItemIds;
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.advancements.predicates.BlockPredicate;
-import net.minecraft.advancements.predicates.ItemPredicate;
-import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockItemTagId;
-import net.minecraft.world.item.HoneycombItem;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,22 +54,5 @@ public class VerticalSlabs implements ModInitializer {
     // Proceed with mild caution.
     VerticalSlabBlockItemIds.initialize();
     VerticalSlab.initialize();
-    BiMap<Block, Block> unwaxedToWaxed = HoneycombItem.WAXABLES.get();
-
-    VERTICAL_SLABS_WAX_ON_CRITERION =
-        ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
-            LocationPredicate.Builder.location()
-                .setBlock(
-                    BlockPredicate.Builder.block()
-                        .of(BuiltInRegistries.BLOCK, unwaxedToWaxed.keySet())),
-            ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.HONEYCOMB));
-
-    VERTICAL_SLABS_WAX_OFF_CRITERION =
-        ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
-            LocationPredicate.Builder.location()
-                .setBlock(
-                    BlockPredicate.Builder.block()
-                        .of(BuiltInRegistries.BLOCK, unwaxedToWaxed.values())),
-            ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, WAX_SCRAPING_TOOLS));
   }
 }

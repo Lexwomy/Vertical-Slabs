@@ -1,27 +1,31 @@
 package lexwomy.verticalslabs.block;
 
+import static net.minecraft.data.advancements.packs.VanillaHusbandryAdvancements.WAX_SCRAPING_TOOLS;
 import static net.minecraft.world.level.block.Blocks.*;
 
 import java.util.function.Function;
 import java.util.stream.Stream;
 import lexwomy.verticalslabs.VerticalSlabs;
 import lexwomy.verticalslabs.references.VerticalSlabBlockItemIds;
+import net.fabricmc.fabric.api.advancement.v1.AdvancementEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.FuelValueEvents;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.predicates.BlockPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -504,5 +508,40 @@ public class VerticalSlab {
     // Try to add vertical wooden slabs to flammables in fire block
     FlammableBlockRegistry.getDefaultInstance()
         .add(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.block(), 5, 20);
+
+    // Modify wax on/off to include vertical cut copper slabs
+    AdvancementEvents.MODIFY.register(
+        ((id, builder, source, registries) -> {
+          if (id.equals(Identifier.withDefaultNamespace("husbandry/wax_on"))
+              || id.equals(Identifier.withDefaultNamespace("husbandry/wax_off"))) {
+            boolean isWaxOn = id.equals(Identifier.withDefaultNamespace("husbandry/wax_on"));
+            Criterion<ItemUsedOnLocationTrigger.TriggerInstance> verticalSlabCriteria =
+                isWaxOn
+                    ? ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                        LocationPredicate.Builder.location()
+                            .setBlock(
+                                BlockPredicate.Builder.block()
+                                    .of(
+                                        BuiltInRegistries.BLOCK,
+                                        HoneycombItem.WAXABLES.get().keySet())),
+                        ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.HONEYCOMB))
+                    : ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                        LocationPredicate.Builder.location()
+                            .setBlock(
+                                BlockPredicate.Builder.block()
+                                    .of(
+                                        BuiltInRegistries.BLOCK,
+                                        HoneycombItem.WAXABLES.get().values())),
+                        ItemPredicate.Builder.item()
+                            .of(BuiltInRegistries.ITEM, WAX_SCRAPING_TOOLS));
+            String criteriaName = isWaxOn ? "vertical_slabs_wax_on" : "vertical_slabs_wax_off";
+
+            builder
+                .addCriterion(criteriaName, verticalSlabCriteria)
+                .requireCriterion(criteriaName)
+                .requirements(
+                    AdvancementRequirements.Strategy.OR.create(builder.getRequirements().names()));
+          }
+        }));
   }
 }

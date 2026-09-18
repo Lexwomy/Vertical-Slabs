@@ -868,6 +868,9 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
         this.tag(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.block())
             .addAll(flammableVerticalSlabs.stream().map(BlockItemId::block))
             .setReplace(false);
+
+        // Let vertical slabs inherit all regular slab tags
+        this.tag(BlockTags.SLABS).addTag(VerticalSlabs.VERTICAL_SLABS.block()).setReplace(false);
       }
     }
 
