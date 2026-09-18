@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:exposed_chiseled_copper_from_exposed_vertical_cut_copper_slab"
+        "recipes": "vertical_slabs:exposed_chiseled_copper_from_exposed_vertical_cut_copper_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

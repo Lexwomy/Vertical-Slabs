@@ -1,6 +1,5 @@
 package lexwomy.verticalslabs.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -37,7 +36,6 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
       EnumProperty.create("type", VerticalSlabType.class);
   public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
   public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-  public static final MapCodec<VerticalSlabBlock> CODEC = simpleCodec(VerticalSlabBlock::new);
   protected static final VoxelShape NORTH_FACING_SHAPE = Block.box(0f, 0f, 8f, 16f, 16f, 16f);
   protected static final VoxelShape SOUTH_FACING_SHAPE = Block.box(0f, 0f, 0f, 16f, 16f, 8f);
   protected static final VoxelShape EAST_FACING_SHAPE = Block.box(0f, 0f, 0f, 8f, 16f, 16f);
@@ -52,10 +50,6 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
             .setValue(TYPE, VerticalSlabType.BOTTOM)
             .setValue(FACING, Direction.NORTH)
             .setValue(WATERLOGGED, false));
-  }
-
-  protected MapCodec<? extends VerticalSlabBlock> codec() {
-    return CODEC;
   }
 
   @Override

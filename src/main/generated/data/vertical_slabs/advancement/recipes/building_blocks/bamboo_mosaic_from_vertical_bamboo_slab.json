@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:bamboo_mosaic_from_vertical_bamboo_slab"
+        "recipes": "vertical_slabs:bamboo_mosaic_from_vertical_bamboo_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:waxed_chiseled_copper_from_waxed_vertical_cut_copper_slab"
+        "recipes": "vertical_slabs:waxed_chiseled_copper_from_waxed_vertical_cut_copper_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

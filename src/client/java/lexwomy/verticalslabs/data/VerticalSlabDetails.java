@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.references.BlockItemId;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -83,6 +84,29 @@ public record VerticalSlabDetails(
               Blocks.COPPER_BLOCK.waxed().pick(weatherState),
               Blocks.CUT_COPPER.waxed().pick(weatherState)));
     }
+  }
+
+  public static VerticalSlabDetails createFromWoolCollection(
+      @NotNull String slabName, @NotNull DyeColor color) {
+    return new VerticalSlabDetails(
+        slabName,
+        VerticalSlabBlockItemIds.VERTICAL_WOOL_SLAB.pick(color),
+        VerticalSlab.VERTICAL_WOOL_SLAB.pick(color),
+        Blocks.WOOL.pick(color),
+        BottomTopBasedBlockModelGenerator.simpleUVLockedBlockModel(),
+        List.of(Blocks.WOOL.pick(color)));
+  }
+
+  public static VerticalSlabDetails createFromConcreteCollection(
+      @NotNull String slabName, @NotNull DyeColor color) {
+    return new VerticalSlabDetails(
+        slabName,
+        VerticalSlabBlockItemIds.VERTICAL_CONCRETE_SLAB.pick(color),
+        VerticalSlab.VERTICAL_CONCRETE_SLAB.pick(color),
+        Blocks.CONCRETE.pick(color),
+        BottomTopBasedBlockModelGenerator.simpleUVLockedBlockModel(),
+        List.of(Blocks.CONCRETE.pick(color)),
+        List.of(Blocks.CONCRETE.pick(color)));
   }
 
   public void generateBlockModels(BlockModelGenerators blockModelGenerators) {

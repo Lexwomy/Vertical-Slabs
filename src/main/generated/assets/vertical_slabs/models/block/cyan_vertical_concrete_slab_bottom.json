@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_bottom_slab",
+  "textures": {
+    "down": "minecraft:block/cyan_concrete",
+    "east": "minecraft:block/cyan_concrete",
+    "north": "minecraft:block/cyan_concrete",
+    "particle": "minecraft:block/cyan_concrete",
+    "south": "minecraft:block/cyan_concrete",
+    "up": "minecraft:block/cyan_concrete",
+    "west": "minecraft:block/cyan_concrete"
+  }
+}

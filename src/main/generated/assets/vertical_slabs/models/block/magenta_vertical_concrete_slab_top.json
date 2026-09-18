@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_top_slab",
+  "textures": {
+    "down": "minecraft:block/magenta_concrete",
+    "east": "minecraft:block/magenta_concrete",
+    "north": "minecraft:block/magenta_concrete",
+    "particle": "minecraft:block/magenta_concrete",
+    "south": "minecraft:block/magenta_concrete",
+    "up": "minecraft:block/magenta_concrete",
+    "west": "minecraft:block/magenta_concrete"
+  }
+}

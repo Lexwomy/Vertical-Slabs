@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_top_slab",
+  "textures": {
+    "down": "minecraft:block/blue_wool",
+    "east": "minecraft:block/blue_wool",
+    "north": "minecraft:block/blue_wool",
+    "particle": "minecraft:block/blue_wool",
+    "south": "minecraft:block/blue_wool",
+    "up": "minecraft:block/blue_wool",
+    "west": "minecraft:block/blue_wool"
+  }
+}

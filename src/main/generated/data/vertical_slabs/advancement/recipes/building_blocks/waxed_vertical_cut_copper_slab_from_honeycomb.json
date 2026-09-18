@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:waxed_vertical_cut_copper_slab_from_honeycomb"
+        "recipes": "vertical_slabs:waxed_vertical_cut_copper_slab_from_honeycomb"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

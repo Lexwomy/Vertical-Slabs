@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_top_slab",
+  "textures": {
+    "down": "minecraft:block/white_concrete",
+    "east": "minecraft:block/white_concrete",
+    "north": "minecraft:block/white_concrete",
+    "particle": "minecraft:block/white_concrete",
+    "south": "minecraft:block/white_concrete",
+    "up": "minecraft:block/white_concrete",
+    "west": "minecraft:block/white_concrete"
+  }
+}

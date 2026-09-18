@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_bottom_slab",
+  "textures": {
+    "down": "minecraft:block/poplar_planks",
+    "east": "minecraft:block/poplar_planks",
+    "north": "minecraft:block/poplar_planks",
+    "particle": "minecraft:block/poplar_planks",
+    "south": "minecraft:block/poplar_planks",
+    "up": "minecraft:block/poplar_planks",
+    "west": "minecraft:block/poplar_planks"
+  }
+}

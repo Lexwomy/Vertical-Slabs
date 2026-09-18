@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:vertical_brick_slab"
+        "recipes": "vertical_slabs:vertical_brick_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

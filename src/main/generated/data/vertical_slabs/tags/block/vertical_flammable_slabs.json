@@ -7,8 +7,26 @@
     "vertical_slabs:vertical_acacia_slab",
     "vertical_slabs:vertical_dark_oak_slab",
     "vertical_slabs:vertical_mangrove_slab",
+    "vertical_slabs:vertical_pale_oak_slab",
+    "vertical_slabs:vertical_poplar_slab",
     "vertical_slabs:vertical_cherry_slab",
     "vertical_slabs:vertical_bamboo_slab",
-    "vertical_slabs:vertical_bamboo_mosaic_slab"
+    "vertical_slabs:vertical_bamboo_mosaic_slab",
+    "vertical_slabs:white_vertical_wool_slab",
+    "vertical_slabs:orange_vertical_wool_slab",
+    "vertical_slabs:magenta_vertical_wool_slab",
+    "vertical_slabs:light_blue_vertical_wool_slab",
+    "vertical_slabs:yellow_vertical_wool_slab",
+    "vertical_slabs:lime_vertical_wool_slab",
+    "vertical_slabs:pink_vertical_wool_slab",
+    "vertical_slabs:gray_vertical_wool_slab",
+    "vertical_slabs:light_gray_vertical_wool_slab",
+    "vertical_slabs:cyan_vertical_wool_slab",
+    "vertical_slabs:purple_vertical_wool_slab",
+    "vertical_slabs:blue_vertical_wool_slab",
+    "vertical_slabs:brown_vertical_wool_slab",
+    "vertical_slabs:green_vertical_wool_slab",
+    "vertical_slabs:red_vertical_wool_slab",
+    "vertical_slabs:black_vertical_wool_slab"
   ]
 }

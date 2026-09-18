@@ -41,12 +41,12 @@ public abstract class WallConnectVerticalSlabsMixin extends Block {
   @Inject(method = "connectsTo", at = @At("HEAD"), cancellable = true)
   private void onCheckConnect(
       BlockState state,
-      boolean faceFullSquare,
-      Direction side,
+      boolean faceSolid,
+      Direction direction,
       CallbackInfoReturnable<Boolean> cir) {
     Block block = state.getBlock();
     if (block instanceof VerticalSlabBlock
-        && ((VerticalSlabBlock) block).canWallConnect(state, side)) {
+        && ((VerticalSlabBlock) block).canWallConnect(state, direction)) {
       cir.setReturnValue(true);
     }
   }
@@ -57,10 +57,10 @@ public abstract class WallConnectVerticalSlabsMixin extends Block {
       at = @At(value = "TAIL"),
       cancellable = true)
   private void interjectWithVerticalSlabCheck(
-      LevelReader world,
+      LevelReader level,
       BlockState state,
-      BlockPos pos,
-      BlockState aboveState,
+      BlockPos topPos,
+      BlockState topNeighbour,
       boolean north,
       boolean east,
       boolean south,
@@ -69,15 +69,15 @@ public abstract class WallConnectVerticalSlabsMixin extends Block {
     // If above state is a vertical slab and the wall below is connected to at least one side,
     // perform check to see which walls
     // should be raised to tall
-    if (aboveState.getBlock() instanceof VerticalSlabBlock
-        && (aboveState.getValue(TYPE) == VerticalSlabType.BOTTOM
-            || aboveState.getValue(TYPE) == VerticalSlabType.TOP)
+    if (topNeighbour.getBlock() instanceof VerticalSlabBlock
+        && (topNeighbour.getValue(TYPE) == VerticalSlabType.BOTTOM
+            || topNeighbour.getValue(TYPE) == VerticalSlabType.TOP)
         && (north || east || south || west)) {
       BlockState result = cir.getReturnValue();
 
       boolean ns = false;
       boolean ew = false;
-      Direction face = aboveState.getValue(FACING);
+      Direction face = topNeighbour.getValue(FACING);
       if (face == Direction.NORTH || face == Direction.SOUTH) {
         ns = true;
       } else {

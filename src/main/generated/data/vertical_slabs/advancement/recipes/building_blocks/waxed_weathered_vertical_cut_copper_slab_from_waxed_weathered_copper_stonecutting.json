@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:waxed_weathered_vertical_cut_copper_slab_from_waxed_weathered_copper_stonecutting"
+        "recipes": "vertical_slabs:waxed_weathered_vertical_cut_copper_slab_from_waxed_weathered_copper_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

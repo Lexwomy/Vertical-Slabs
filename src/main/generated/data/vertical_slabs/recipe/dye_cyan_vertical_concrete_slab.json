@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "vertical_concrete_slabs",
+  "ingredients": [
+    "minecraft:cyan_dye",
+    [
+      "vertical_slabs:white_vertical_concrete_slab",
+      "vertical_slabs:orange_vertical_concrete_slab",
+      "vertical_slabs:magenta_vertical_concrete_slab",
+      "vertical_slabs:light_blue_vertical_concrete_slab",
+      "vertical_slabs:yellow_vertical_concrete_slab",
+      "vertical_slabs:lime_vertical_concrete_slab",
+      "vertical_slabs:pink_vertical_concrete_slab",
+      "vertical_slabs:gray_vertical_concrete_slab",
+      "vertical_slabs:light_gray_vertical_concrete_slab",
+      "vertical_slabs:purple_vertical_concrete_slab",
+      "vertical_slabs:blue_vertical_concrete_slab",
+      "vertical_slabs:brown_vertical_concrete_slab",
+      "vertical_slabs:green_vertical_concrete_slab",
+      "vertical_slabs:red_vertical_concrete_slab",
+      "vertical_slabs:black_vertical_concrete_slab"
+    ]
+  ],
+  "result": {
+    "id": "vertical_slabs:cyan_vertical_concrete_slab"
+  }
+}

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:chiseled_deepslate_from_vertical_cobbled_deepslate_slab"
+        "recipes": "vertical_slabs:chiseled_deepslate_from_vertical_cobbled_deepslate_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

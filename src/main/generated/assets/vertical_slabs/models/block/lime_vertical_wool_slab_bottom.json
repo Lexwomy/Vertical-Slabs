@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_bottom_slab",
+  "textures": {
+    "down": "minecraft:block/lime_wool",
+    "east": "minecraft:block/lime_wool",
+    "north": "minecraft:block/lime_wool",
+    "particle": "minecraft:block/lime_wool",
+    "south": "minecraft:block/lime_wool",
+    "up": "minecraft:block/lime_wool",
+    "west": "minecraft:block/lime_wool"
+  }
+}

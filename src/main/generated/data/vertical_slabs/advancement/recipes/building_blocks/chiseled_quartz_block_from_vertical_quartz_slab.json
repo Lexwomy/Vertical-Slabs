@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:chiseled_quartz_block_from_vertical_quartz_slab"
+        "recipes": "vertical_slabs:chiseled_quartz_block_from_vertical_quartz_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

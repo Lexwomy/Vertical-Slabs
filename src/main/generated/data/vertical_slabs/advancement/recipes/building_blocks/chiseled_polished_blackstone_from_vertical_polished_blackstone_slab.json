@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:chiseled_polished_blackstone_from_vertical_polished_blackstone_slab"
+        "recipes": "vertical_slabs:chiseled_polished_blackstone_from_vertical_polished_blackstone_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

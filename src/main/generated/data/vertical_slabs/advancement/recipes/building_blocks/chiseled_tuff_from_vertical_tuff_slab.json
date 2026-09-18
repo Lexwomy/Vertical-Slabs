@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:chiseled_tuff_from_vertical_tuff_slab"
+        "recipes": "vertical_slabs:chiseled_tuff_from_vertical_tuff_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

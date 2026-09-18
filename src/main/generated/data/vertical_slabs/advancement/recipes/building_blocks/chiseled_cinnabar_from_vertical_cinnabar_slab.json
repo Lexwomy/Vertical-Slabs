@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vertical_slabs:chiseled_cinnabar_from_vertical_cinnabar_slab"
+        "recipes": "vertical_slabs:chiseled_cinnabar_from_vertical_cinnabar_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

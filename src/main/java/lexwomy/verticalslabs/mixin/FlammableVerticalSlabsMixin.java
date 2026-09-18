@@ -3,9 +3,9 @@ package lexwomy.verticalslabs.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import lexwomy.verticalslabs.VerticalSlabs;
 import lexwomy.verticalslabs.block.VerticalSlabBlock;
 import lexwomy.verticalslabs.block.VerticalSlabType;
+import lexwomy.verticalslabs.references.VerticalSlabBlockItemTagIds;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,8 +26,8 @@ public abstract class FlammableVerticalSlabsMixin {
       FireBlock instance,
       BlockState state,
       Operation<Boolean> original,
-      @Local(ordinal = 0) Direction direction) {
-    if (state.is(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.block())) {
+      @Local(name = "direction") Direction direction) {
+    if (state.is(VerticalSlabBlockItemTagIds.VERTICAL_FLAMMABLE_SLABS.block())) {
       // If block is in vertical flammable slab and is not a double slab, require same axes (solid
       // face only)
       Direction slabFacing = state.getValue(VerticalSlabBlock.FACING);

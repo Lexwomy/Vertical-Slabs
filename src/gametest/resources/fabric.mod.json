@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "test_vertical_slabs",
+  "version": "1.0.0",
+  "name": "Vertical Slabs GameTest",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "VerticalSlabsPlacementGameTest"
+    ]
+  }
+}
