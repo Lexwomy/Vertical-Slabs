@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_bottom_slab_directional",
+  "textures": {
+    "down": "minecraft:block/polished_calcite_slab_side",
+    "east": "minecraft:block/polished_calcite_slab_side",
+    "north": "minecraft:block/polished_calcite",
+    "particle": "minecraft:block/polished_calcite_slab_side",
+    "south": "minecraft:block/polished_calcite",
+    "up": "minecraft:block/polished_calcite_slab_side",
+    "west": "minecraft:block/polished_calcite_slab_side"
+  }
+}

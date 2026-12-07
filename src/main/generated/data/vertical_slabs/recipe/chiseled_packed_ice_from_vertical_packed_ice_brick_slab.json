@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "vertical_slabs:vertical_packed_ice_brick_slab"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "minecraft:chiseled_packed_ice"
+  }
+}

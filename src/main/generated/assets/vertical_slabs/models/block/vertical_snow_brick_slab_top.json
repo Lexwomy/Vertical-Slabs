@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_top_slab",
+  "textures": {
+    "down": "minecraft:block/snow_bricks",
+    "east": "minecraft:block/snow_bricks",
+    "north": "minecraft:block/snow_bricks",
+    "particle": "minecraft:block/snow_bricks",
+    "south": "minecraft:block/snow_bricks",
+    "up": "minecraft:block/snow_bricks",
+    "west": "minecraft:block/snow_bricks"
+  }
+}

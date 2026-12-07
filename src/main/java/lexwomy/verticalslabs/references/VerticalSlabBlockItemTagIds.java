@@ -16,6 +16,8 @@ public class VerticalSlabBlockItemTagIds {
       createBlockItemTagId("vertical_mineable_slabs");
   public static final BlockItemTagId VERTICAL_FLAMMABLE_SLABS =
       createBlockItemTagId("vertical_flammable_slabs");
+  public static final BlockItemTagId VERTICAL_SHOVELABLE_SLABS =
+      createBlockItemTagId("vertical_shovelable_slabs");
 
   public static BlockItemTagId createBlockItemTagId(final String path) {
     return BlockItemTagId.create(identifier(path), identifier(path));

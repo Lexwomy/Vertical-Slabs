@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "vertical_slabs",
-  "version": "1.0.4+mc26.3",
+  "version": "1.0.5+mc26.4",
   "name": "Vertical Slabs",
   "description": "Adds vertical slab variants to every vanilla slab variant, with similar vanilla ways to craft/acquire them.",
   "authors": [
@@ -26,12 +26,9 @@
     "vertical_slabs.client.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "~26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4-rc.1",
     "java": ">=25",
-    "fabric-api": ">=0.161.0+26.3"
-  },
-  "suggests": {
-    "calcite_variants": "1.0.1+mc26.3"
+    "fabric-api": ">=0.166.4+26.4"
   }
 }

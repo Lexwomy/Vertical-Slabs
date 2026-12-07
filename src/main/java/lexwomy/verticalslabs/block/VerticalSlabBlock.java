@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -29,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
   public static final EnumProperty<VerticalSlabType> TYPE =
@@ -98,13 +97,13 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 
   @Override
   public boolean canPlaceLiquid(
-      @Nullable LivingEntity filler,
-      BlockGetter world,
-      BlockPos pos,
-      BlockState state,
-      Fluid fluid) {
+      final @Nullable LivingEntity user,
+      final BlockGetter level,
+      final BlockPos pos,
+      final BlockState state,
+      final FluidState fluidState) {
     return state.getValue(TYPE) != VerticalSlabType.DOUBLE
-        && SimpleWaterloggedBlock.super.canPlaceLiquid(filler, world, pos, state, fluid);
+        && SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, fluidState);
   }
 
   @Override
@@ -143,7 +142,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
   }
 
   protected FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

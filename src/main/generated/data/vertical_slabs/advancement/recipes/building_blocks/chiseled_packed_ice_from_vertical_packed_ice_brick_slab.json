@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vertical_slabs:chiseled_packed_ice_from_vertical_packed_ice_brick_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vertical_packed_ice_brick_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vertical_slabs:vertical_packed_ice_brick_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vertical_packed_ice_brick_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vertical_slabs:chiseled_packed_ice_from_vertical_packed_ice_brick_slab"
+    ]
+  }
+}

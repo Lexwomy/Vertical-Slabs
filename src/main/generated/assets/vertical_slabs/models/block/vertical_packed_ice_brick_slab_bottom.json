@@ -1,0 +1,12 @@
+{
+  "parent": "vertical_slabs:block/vertical_bottom_slab",
+  "textures": {
+    "down": "minecraft:block/packed_ice_bricks",
+    "east": "minecraft:block/packed_ice_bricks",
+    "north": "minecraft:block/packed_ice_bricks",
+    "particle": "minecraft:block/packed_ice_bricks",
+    "south": "minecraft:block/packed_ice_bricks",
+    "up": "minecraft:block/packed_ice_bricks",
+    "west": "minecraft:block/packed_ice_bricks"
+  }
+}
