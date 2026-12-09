@@ -820,7 +820,9 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
             new Pair<>("tag.item.vertical_slabs.vertical_wooden_slabs", "Vertical Wooden Slabs"),
             new Pair<>("tag.item.vertical_slabs.vertical_wool_slabs", "Vertical Wool Slabs"),
             new Pair<>(
-                "tag.item.vertical_slabs.vertical_concrete_slabs", "Vertical Concrete Slabs"));
+                "tag.item.vertical_slabs.vertical_concrete_slabs", "Vertical Concrete Slabs"),
+            new Pair<>(
+                "tag.item.vertical_slabs.vertical_shovelable_slabs", "Vertical Shovelable Slabs"));
 
     private VerticalSlabsLanguageProvider(
         FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
