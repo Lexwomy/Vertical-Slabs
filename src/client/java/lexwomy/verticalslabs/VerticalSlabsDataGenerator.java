@@ -24,6 +24,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -31,6 +32,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.tags.TagAppender;
@@ -53,6 +55,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
   private static final List<VerticalSlabDetails> VERTICAL_SLAB_DETAILS =
@@ -839,7 +842,7 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     }
   }
 
-  public static class VerticalSlabsRecipeProvider extends FabricRecipeProvider {
+  public class VerticalSlabsRecipeProvider extends FabricRecipeProvider {
     private static final List<Pair<Block, Block>> CHISELED_FROM_VERTICAL_SLAB_MAPPING =
         List.of(
             new Pair<>(VerticalSlab.VERTICAL_STONE_BRICK_SLAB, Blocks.CHISELED_STONE_BRICKS),
@@ -875,7 +878,9 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
         public void buildRecipes() {
           // Generate all normal crafting table and stonecutter recipes
           VERTICAL_SLAB_DETAILS.forEach(
-              verticalSlabDetails -> verticalSlabDetails.generateRecipes(this, this.output));
+              verticalSlabDetails ->
+                  verticalSlabDetails.generateRecipes(
+                      this, this.output, VerticalSlabsRecipeProvider.this::withConditions));
 
           // Generate special recipes - manual hardcode these
           // Apply wax recipe, chiseled blocks from vertical slabs
@@ -936,7 +941,7 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
       return "Vertical Slabs Recipe Provider";
     }
   }
@@ -1232,7 +1237,13 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void generate() {
       for (VerticalSlabDetails verticalSlabDetails : VERTICAL_SLAB_DETAILS) {
-        this.add(
+        BlockLootSubProvider provider = this;
+        if (verticalSlabDetails.resourceConditions() != null) {
+          provider =
+              this.withConditions(
+                  verticalSlabDetails.resourceConditions().toArray(ResourceCondition[]::new));
+        }
+        provider.add(
             verticalSlabDetails.slab(),
             createVerticalSlabLootTable(this, this.blocks, verticalSlabDetails.slab()));
       }
