@@ -7,6 +7,7 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import lexwomy.verticalslabs.VerticalSlabs;
 import lexwomy.verticalslabs.references.VerticalSlabBlockItemIds;
+import lexwomy.verticalslabs.references.VerticalSlabBlockItemTagIds;
 import net.fabricmc.fabric.api.advancement.v1.AdvancementEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -503,11 +504,13 @@ public class VerticalSlab {
 
     FuelValueEvents.BUILD.register(
         ((builder, context) ->
-            builder.add(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.item(), verticalSlabBurnTicks)));
+            builder.add(
+                VerticalSlabBlockItemTagIds.VERTICAL_FLAMMABLE_SLABS.item(),
+                verticalSlabBurnTicks)));
 
     // Try to add vertical wooden slabs to flammables in fire block
     FlammableBlockRegistry.getDefaultInstance()
-        .add(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.block(), 5, 20);
+        .add(VerticalSlabBlockItemTagIds.VERTICAL_FLAMMABLE_SLABS.block(), 5, 20);
 
     // Modify wax on/off to include vertical cut copper slabs
     AdvancementEvents.MODIFY.register(

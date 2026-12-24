@@ -1,6 +1,8 @@
 package lexwomy.verticalslabs;
 
+import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.util.Pair;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -10,6 +12,7 @@ import lexwomy.verticalslabs.block.VerticalSlabBlock;
 import lexwomy.verticalslabs.block.VerticalSlabType;
 import lexwomy.verticalslabs.data.*;
 import lexwomy.verticalslabs.references.VerticalSlabBlockItemIds;
+import lexwomy.verticalslabs.references.VerticalSlabBlockItemTagIds;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
@@ -18,11 +21,15 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -31,6 +38,7 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -45,6 +53,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
   private static final List<VerticalSlabDetails> VERTICAL_SLAB_DETAILS =
@@ -686,7 +695,12 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
             new Pair<>(
                 "tag.item.vertical_slabs.vertical_mineable_slabs", "Mineable Vertical Slabs"),
             new Pair<>("tag.item.vertical_slabs.vertical_slabs", "Vertical Slabs"),
-            new Pair<>("tag.item.vertical_slabs.vertical_wooden_slabs", "Vertical Wooden Slabs"));
+            new Pair<>("tag.item.vertical_slabs.vertical_wooden_slabs", "Vertical Wooden Slabs"),
+            new Pair<>("tag.item.vertical_slabs.vertical_wool_slabs", "Vertical Wool Slabs"),
+            new Pair<>(
+                "tag.item.vertical_slabs.vertical_concrete_slabs", "Vertical Concrete Slabs"),
+            new Pair<>(
+                "tag.item.vertical_slabs.vertical_shovelable_slabs", "Vertical Shovelable Slabs"));
 
     private VerticalSlabsLanguageProvider(
         FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
@@ -703,7 +717,7 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     }
   }
 
-  public static class VerticalSlabsRecipeProvider extends FabricRecipeProvider {
+  public class VerticalSlabsRecipeProvider extends FabricRecipeProvider {
     private static final List<Pair<Block, Block>> CHISELED_FROM_VERTICAL_SLAB_MAPPING =
         List.of(
             new Pair<>(VerticalSlab.VERTICAL_STONE_BRICK_SLAB, Blocks.CHISELED_STONE_BRICKS),
@@ -736,7 +750,9 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
         public void buildRecipes() {
           // Generate all normal crafting table and stonecutter recipes
           VERTICAL_SLAB_DETAILS.forEach(
-              verticalSlabDetails -> verticalSlabDetails.generateRecipes(this, recipeOutput));
+              verticalSlabDetails ->
+                  verticalSlabDetails.generateRecipes(
+                      this, this.output, VerticalSlabsRecipeProvider.this::withConditions));
 
           // Generate special recipes - manual hardcode these
           // Apply wax recipe, chiseled blocks from vertical slabs
@@ -778,7 +794,7 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
       return "Vertical Slabs Recipe Provider";
     }
   }
@@ -794,12 +810,11 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
             VerticalSlabBlockItemIds.VERTICAL_DARK_OAK_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_CHERRY_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_MANGROVE_SLAB,
+            VerticalSlabBlockItemIds.VERTICAL_PALE_OAK_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_BAMBOO_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_BAMBOO_MOSAIC_SLAB,
-            VerticalSlabBlockItemIds.VERTICAL_PALE_OAK_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_CRIMSON_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_WARPED_SLAB);
-
     private static final List<ResourceKey<Block>> needsStoneTools =
         Stream.concat(
                 VerticalSlabBlockItemIds.VERTICAL_CUT_COPPER_SLAB
@@ -818,9 +833,16 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
             VerticalSlabBlockItemIds.VERTICAL_ACACIA_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_DARK_OAK_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_MANGROVE_SLAB,
+            VerticalSlabBlockItemIds.VERTICAL_PALE_OAK_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_CHERRY_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_BAMBOO_SLAB,
             VerticalSlabBlockItemIds.VERTICAL_BAMBOO_MOSAIC_SLAB);
+
+    private static final ImmutableMap<TagKey<Block>, Collection<ResourceKey<Block>>>
+        fabricConventionBlockTagMap = defineFabricConventionBlockTagMap();
+
+    private static final ImmutableMap<TagKey<Item>, Collection<ResourceKey<Item>>>
+        fabricConventionItemTagMap = defineFabricConventionItemTagMap();
 
     private static void addProvider(FabricDataGenerator.Pack pack) {
       VerticalSlabsBlockTagsProvider verticalSlabsBlockTagProvider =
@@ -829,6 +851,64 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
           (output, registriesFuture) ->
               new VerticalSlabsItemTagsProvider(
                   output, registriesFuture, verticalSlabsBlockTagProvider));
+    }
+
+    private static ImmutableMap<TagKey<Block>, Collection<ResourceKey<Block>>>
+        defineFabricConventionBlockTagMap() {
+      ImmutableMap.Builder<TagKey<Block>, Collection<ResourceKey<Block>>> tagMapBuilder =
+          ImmutableMap.builder();
+      List<ResourceKey<Block>> uncoloredVerticalSandstoneSlabs =
+          Stream.of(
+                  VerticalSlabBlockItemIds.VERTICAL_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_CUT_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_SMOOTH_SANDSTONE_SLAB)
+              .map(BlockItemId::block)
+              .toList();
+      List<ResourceKey<Block>> redVerticalSandstoneSlabs =
+          Stream.of(
+                  VerticalSlabBlockItemIds.VERTICAL_RED_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_CUT_RED_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_SMOOTH_RED_SANDSTONE_SLAB)
+              .map(BlockItemId::block)
+              .toList();
+      tagMapBuilder.put(
+          ConventionalBlockTags.UNCOLORED_SANDSTONE_SLABS, uncoloredVerticalSandstoneSlabs);
+      tagMapBuilder.put(ConventionalBlockTags.RED_SANDSTONE_SLABS, redVerticalSandstoneSlabs);
+      tagMapBuilder.put(
+          ConventionalBlockTags.SANDSTONE_SLABS,
+          Stream.concat(
+                  uncoloredVerticalSandstoneSlabs.stream(), redVerticalSandstoneSlabs.stream())
+              .toList());
+      return tagMapBuilder.build();
+    }
+
+    private static ImmutableMap<TagKey<Item>, Collection<ResourceKey<Item>>>
+        defineFabricConventionItemTagMap() {
+      ImmutableMap.Builder<TagKey<Item>, Collection<ResourceKey<Item>>> tagMapBuilder =
+          ImmutableMap.builder();
+      List<ResourceKey<Item>> uncoloredVerticalSandstoneSlabs =
+          Stream.of(
+                  VerticalSlabBlockItemIds.VERTICAL_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_CUT_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_SMOOTH_SANDSTONE_SLAB)
+              .map(BlockItemId::item)
+              .toList();
+      List<ResourceKey<Item>> redVerticalSandstoneSlabs =
+          Stream.of(
+                  VerticalSlabBlockItemIds.VERTICAL_RED_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_CUT_RED_SANDSTONE_SLAB,
+                  VerticalSlabBlockItemIds.VERTICAL_SMOOTH_RED_SANDSTONE_SLAB)
+              .map(BlockItemId::item)
+              .toList();
+      tagMapBuilder.put(
+          ConventionalItemTags.UNCOLORED_SANDSTONE_SLABS, uncoloredVerticalSandstoneSlabs);
+      tagMapBuilder.put(ConventionalItemTags.RED_SANDSTONE_SLABS, redVerticalSandstoneSlabs);
+      tagMapBuilder.put(
+          ConventionalItemTags.SANDSTONE_SLABS,
+          Stream.concat(
+                  uncoloredVerticalSandstoneSlabs.stream(), redVerticalSandstoneSlabs.stream())
+              .toList());
+      return tagMapBuilder.build();
     }
 
     private static class VerticalSlabsBlockTagsProvider
@@ -841,11 +921,12 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
       @Override
       protected void addTags(HolderLookup.Provider wrapperLookup) {
         // Add all vertical slabs to vertical slab tag
-        TagAppender<Block> verticalSlabBuilder = this.tag(VerticalSlabs.VERTICAL_SLABS.block());
+        TagAppender<Block> verticalSlabBuilder =
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_SLABS.block());
         TagAppender<Block> verticalWoodenSlabBuilder =
-            this.tag(VerticalSlabs.VERTICAL_WOODEN_SLABS.block());
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_WOODEN_SLABS.block());
         TagAppender<Block> verticalMineableSlabBuilder =
-            this.tag(VerticalSlabs.VERTICAL_MINEABLE_SLABS.block());
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_MINEABLE_SLABS.block());
 
         verticalWoodenSlabBuilder.addAll(woodenSlabSet.stream().map(BlockItemId::block));
         for (VerticalSlabDetails verticalSlabDetails : VERTICAL_SLAB_DETAILS) {
@@ -857,20 +938,26 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
 
         // Append wooden vertical slabs to vanilla wooden slabs tag
         this.tag(BlockTags.WOODEN_SLABS)
-            .addTag(VerticalSlabs.VERTICAL_WOODEN_SLABS.block())
+            .addTag(VerticalSlabBlockItemTagIds.VERTICAL_WOODEN_SLABS.block())
             .setReplace(false);
-        // Append stone slabs to mineable with pickaxe
+        // Append stone-type slabs to mineable with pickaxe
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .addTag(VerticalSlabs.VERTICAL_MINEABLE_SLABS.block())
+            .addTag(VerticalSlabBlockItemTagIds.VERTICAL_MINEABLE_SLABS.block())
             .setReplace(false);
         // Append copper slabs to needs stone tool
         this.tag(BlockTags.NEEDS_STONE_TOOL).addAll(needsStoneTools).setReplace(false);
-        this.tag(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.block())
+        this.tag(VerticalSlabBlockItemTagIds.VERTICAL_FLAMMABLE_SLABS.block())
             .addAll(flammableVerticalSlabs.stream().map(BlockItemId::block))
             .setReplace(false);
 
         // Let vertical slabs inherit all regular slab tags
-        this.tag(BlockTags.SLABS).addTag(VerticalSlabs.VERTICAL_SLABS.block()).setReplace(false);
+        this.tag(BlockTags.SLABS)
+            .addTag(VerticalSlabBlockItemTagIds.VERTICAL_SLABS.block())
+            .setReplace(false);
+
+        // Add vertical slabs to fabric convention block tags
+        fabricConventionBlockTagMap.forEach(
+            (cBlockTagId, blockIds) -> this.tag(cBlockTagId).addAll(blockIds).setReplace(false));
       }
     }
 
@@ -889,11 +976,12 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
         // Not using copy to allow multiple mods to add to vertical slab tags independently in any
         // order
 
-        TagAppender<Item> verticalSlabBuilder = this.tag(VerticalSlabs.VERTICAL_SLABS.item());
+        TagAppender<Item> verticalSlabBuilder =
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_SLABS.item());
         TagAppender<Item> verticalWoodenSlabBuilder =
-            this.tag(VerticalSlabs.VERTICAL_WOODEN_SLABS.item());
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_WOODEN_SLABS.item());
         TagAppender<Item> verticalMineableSlabBuilder =
-            this.tag(VerticalSlabs.VERTICAL_MINEABLE_SLABS.item());
+            this.tag(VerticalSlabBlockItemTagIds.VERTICAL_MINEABLE_SLABS.item());
 
         verticalWoodenSlabBuilder.addAll(woodenSlabSet.stream().map(BlockItemId::item));
         for (VerticalSlabDetails verticalSlabDetails : VERTICAL_SLAB_DETAILS) {
@@ -905,7 +993,7 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
 
         // Append wooden vertical slabs to vanilla wooden slabs tag
         this.tag(ItemTags.WOODEN_SLABS)
-            .addTag(VerticalSlabs.VERTICAL_WOODEN_SLABS.item())
+            .addTag(VerticalSlabBlockItemTagIds.VERTICAL_WOODEN_SLABS.item())
             .setReplace(false);
 
         this.tag(ItemTags.NON_FLAMMABLE_WOOD)
@@ -913,9 +1001,12 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
             .add(VerticalSlabBlockItemIds.VERTICAL_WARPED_SLAB.item())
             .setReplace(false);
 
-        this.tag(VerticalSlabs.VERTICAL_FLAMMABLE_SLABS.item())
+        this.tag(VerticalSlabBlockItemTagIds.VERTICAL_FLAMMABLE_SLABS.item())
             .addAll(flammableVerticalSlabs.stream().map(BlockItemId::item))
             .setReplace(false);
+
+        fabricConventionItemTagMap.forEach(
+            (itemTag, itemIds) -> this.tag(itemTag).addAll(itemIds).setReplace(false));
       }
     }
   }
@@ -951,7 +1042,13 @@ public class VerticalSlabsDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void generate() {
       for (VerticalSlabDetails verticalSlabDetails : VERTICAL_SLAB_DETAILS) {
-        this.add(
+        BlockLootSubProvider provider = this;
+        if (verticalSlabDetails.resourceConditions() != null) {
+          provider =
+              this.withConditions(
+                  verticalSlabDetails.resourceConditions().toArray(ResourceCondition[]::new));
+        }
+        provider.add(
             verticalSlabDetails.slab(),
             createVerticalSlabLootTable(this, verticalSlabDetails.slab()));
       }
